@@ -20,7 +20,7 @@
 
     <properties>
         <java.version>17</java.version>
-        <easyexcel.version>3.3.4</easyexcel.version>
+        <easyexcel.version>4.0.1</easyexcel.version>
     </properties>
 
     <dependencies>
