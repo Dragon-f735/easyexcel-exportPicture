@@ -5,7 +5,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -21,8 +20,8 @@ public class ExcelExportController {
         this.excelExportService = excelExportService;
     }
 
-    @GetMapping("/export-demo")
-    public void exportDemo(HttpServletResponse response) throws IOException {
+    @GetMapping("/save-demo")
+    public String saveDemo() throws IOException {
         // 准备演示数据
         Map<String, Object> data = new HashMap<>();
         data.put("productName", "iPhone 15 Pro Max");
@@ -31,17 +30,18 @@ public class ExcelExportController {
 
         // 图片路径列表 - 在模板中占位符为 {.images:productImages}
         data.put("productImages", Arrays.asList(
-                "iphone1.jpg",
-                "iphone2.jpg",
-                "iphone3.jpg",
-                "iphone4.jpg"
+                "E:\\AI_PROJECT\\JAVA\\easyexcel\\src\\main\\resources\\static\\images\\img.png",
+                "E:\\AI_PROJECT\\JAVA\\easyexcel\\src\\main\\resources\\static\\images\\Snipaste_2025-07-30_20-53-07.png",
+                "E:\\AI_PROJECT\\JAVA\\easyexcel\\src\\main\\resources\\static\\images\\img_1.png"
         ));
 
-        excelExportService.exportWithImages(
+        // 保存到本地
+        String filePath = excelExportService.saveToLocal(
                 "templates/product_export_template.xlsx",
                 "产品导出",
-                data,
-                response
+                data
         );
+
+        return "文件已保存到: " + filePath;
     }
 }

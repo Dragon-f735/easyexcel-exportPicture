@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: 8081
 
 spring:
   application:
@@ -8,3 +8,7 @@ spring:
 # 图片存储路径配置
 image:
   base-path: ./src/main/resources/static/images/
+
+# 导出文件输出路径
+export:
+  output-path: ./output/
